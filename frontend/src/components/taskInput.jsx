@@ -11,11 +11,11 @@ export default function TaskInput() {
 
   const fetchTasks = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:7000/api/v1/tasks/getAll"
-      );
+      const res = await axios.get("http://localhost:7000/api/v1/tasks/getAll", {
+        withCredentials: true,
+      });
 
-      setTasks(res.data.message);
+      setTasks(res.data.data);
     } catch (error) {
       console.log(error);
     }
@@ -34,16 +34,12 @@ export default function TaskInput() {
     }
 
     try {
-      await axios.post(
-        "http://localhost:7000/api/v1/tasks/create",
-        {
-          title,
-          description,
-        }
-      );
+      await axios.post("http://localhost:7000/api/v1/tasks/create", {
+        title,
+        description,
+      });
 
       fetchTasks();
-
       setTitle("");
       setDescription("");
     } catch (error) {
@@ -86,11 +82,7 @@ export default function TaskInput() {
         </form>
       </div>
 
-      <RenderTasks
-        tasks={tasks}
-        setTasks={setTasks}
-        fetchTasks={fetchTasks}
-      />
+      <RenderTasks tasks={tasks} setTasks={setTasks} fetchTasks={fetchTasks} />
     </div>
   );
 }
